@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maskator – ukryj dane osobowe, zanim wyślesz dokument do AI</title>
+<meta name="description" content="Maskator to aplikacja na Windows, która ukrywa dane osobowe w dokumentach przed wysłaniem ich do AI i przywraca je w odpowiedzi. Działa w całości offline.">
+<link rel="canonical" href="https://techniktomek.github.io/maskator-strona/">
+<meta property="og:title" content="Maskator – ukryj dane osobowe, zanim wyślesz dokument do AI">
+<meta property="og:description" content="Aplikacja na Windows. Anonimizuje DOCX, PPTX, XLSX, CSV i TXT, a potem przywraca dane w odpowiedzi od AI. Bez internetu.">
+<meta property="og:url" content="https://techniktomek.github.io/maskator-strona/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://techniktomek.github.io/maskator-strona/podglad.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1020">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--bg:#0d1020;--bg2:#141831;--card:#181d3a;--fg:#eef0ff;--muted:#a3a8c9;--line:rgba(255,255,255,.1);--blue:#5b7cff;--blue2:#3d5cf5;--ok:#4ade80;--warn:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(1140px,100% - 40px);margin:0 auto}
+:focus-visible{outline:3px solid #9fb2ff;outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:10;background:var(--blue);padding:8px 14px;border-radius:8px}
+
+header{position:sticky;top:0;z-index:5;background:rgba(13,16,32,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;text-decoration:none}
+.logo img{width:30px;height:30px}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem}nav a:hover{color:var(--fg)}
+@media(max-width:720px){nav{display:none}}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:none;color:var(--fg);font:inherit;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{border-color:#7d93ff;background:rgba(91,124,255,.12)}
+.btn.main{background:var(--blue2);border-color:var(--blue2)}.btn.main:hover{background:var(--blue)}
+
+.hero{padding:84px 0 40px;text-align:center;background:radial-gradient(800px 420px at 50% -10%,rgba(91,124,255,.35),transparent 70%)}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:.85rem;color:#c8d1ff;border:1px solid rgba(91,124,255,.45);background:rgba(91,124,255,.12);padding:6px 14px;border-radius:100px;margin-bottom:24px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.08;letter-spacing:-.025em;max-width:880px;margin:0 auto 20px}
+h1 mark{background:none;color:#8ea2ff}
+.lead{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);max-width:660px;margin:0 auto 32px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.small{font-size:.88rem;color:var(--muted);margin-top:16px}
+.shot{margin:56px auto 0;max-width:1060px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 120px rgba(30,50,180,.35)}
+.shot-cap{font-size:.88rem;color:var(--muted);margin-top:14px}
+
+section{padding:88px 0}
+.kicker{color:#8ea2ff;font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px}
+.sub{color:var(--muted);max-width:640px;margin-bottom:40px;font-size:1.08rem}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h3{font-size:1.15rem;margin-bottom:8px}
+.card p{color:var(--muted)}
+.num{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(91,124,255,.18);color:#b3c1ff;font-weight:700;margin-bottom:16px}
+
+.modes .card code{display:inline-block;margin-top:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:#0d1020;border:1px solid var(--line);padding:8px 12px;border-radius:10px;color:#c8d1ff}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:100px;margin-top:14px;margin-left:6px}
+.tag.ok{background:rgba(74,222,128,.14);color:var(--ok)}.tag.no{background:rgba(251,113,133,.14);color:var(--warn)}
+
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.demo{grid-template-columns:minmax(0,1fr)}}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.pane label,.pane .h{font-size:.9rem;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+textarea,#out{flex:1;min-height:220px;width:100%;background:#0b0e1c;color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:16px;font:inherit;line-height:1.7;resize:vertical}
+#out{white-space:pre-wrap;overflow-wrap:anywhere}
+#out mark{border-radius:5px;padding:1px 5px;background:rgba(91,124,255,.2);color:#c3cdff}
+#out mark.z{background:#e5e7f5;color:#e5e7f5;letter-spacing:-1px}
+#out mark.r{background:rgba(74,222,128,.15);color:#a7f3c0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--muted);padding:7px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue2);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.legend span{font-size:.8rem;border:1px solid var(--line);border-radius:100px;padding:3px 10px;color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted);margin-top:16px}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:100px;padding:8px 16px;font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+ul.list{list-style:none;display:grid;gap:14px}
+ul.list li{padding-left:30px;position:relative;color:var(--muted)}
+ul.list li b{color:var(--fg);font-weight:600}
+ul.list li::before{content:"";position:absolute;left:0;top:.35em;width:18px;height:18px;border-radius:6px;background:rgba(91,124,255,.25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23b3c1ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+.road{display:grid;gap:14px;counter-reset:r}
+.road div{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.road b{flex:none;font-size:.8rem;padding:3px 10px;border-radius:100px;margin-top:2px}
+.road .done b{background:rgba(74,222,128,.14);color:var(--ok)}.road .next b{background:rgba(255,255,255,.08);color:var(--muted)}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+summary{cursor:pointer;padding:18px 22px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:#8ea2ff;font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 22px 20px;color:var(--muted)}
+
+.end{text-align:center;background:radial-gradient(700px 300px at 50% 120%,rgba(91,124,255,.3),transparent 70%)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header><div class="wrap bar">
+  <a class="logo" href="#"><img src="icon.png" alt="" width="30" height="30">Maskator</a>
+  <nav aria-label="Sekcje"><a href="#jak">Jak to działa</a><a href="#demo">Demo</a><a href="#prywatnosc">Prywatność</a><a href="#faq">Pytania</a></nav>
+</div></header>
+
+<main id="main">
+<div class="hero"><div class="wrap">
+  <div class="badge"><i></i>Windows 10 i 11 · działa bez internetu</div>
+  <h1>Ukryj dane osobowe, <mark>zanim wyślesz dokument do AI</mark></h1>
+  <p class="lead">Maskator zamienia PESEL-e, nazwiska, adresy i numery kont na znaczniki. Wklejasz bezpieczny plik do ChatGPT albo Claude, a w odpowiedzi Maskator przywraca prawdziwe dane.</p>
+  <div class="cta"><a class="btn main" href="#demo">Wypróbuj w przeglądarce</a><a class="btn" href="#jak">Jak to działa</a></div>
+  <p class="small">Wersja 0.1 jest w fazie testów. Instalator pojawi się tutaj, gdy będzie gotowy.</p>
+  <div class="shot"><img src="editor.jpg" width="1280" height="800" alt="Okno Maskatora: umowa z podświetlonymi danymi osobowymi i lista znalezionych danych z zamiennikami, np. Anna Wiśniewska na OSOBA_1"></div>
+  <p class="shot-cap">Prawdziwy zrzut aplikacji. Umowa i dane w niej są fikcyjne.</p>
+</div></div>
+
+<section id="jak"><div class="wrap">
+  <div class="kicker">Jak to działa</div>
+  <h2>Trzy kroki i żadnych danych w chmurze</h2>
+  <p class="sub">Maskator stoi między Tobą a czatem z AI. Model widzi treść dokumentu, ale nie widzi, kogo on dotyczy.</p>
+  <div class="grid">
+    <div class="card"><div class="num">1</div><h3>Upuść plik</h3><p>DOCX, PPTX, XLSX, CSV, TXT albo MD. Maskator podświetla dane wrażliwe. Możesz dodać fragment ręcznie albo odznaczyć fałszywe trafienie.</p></div>
+    <div class="card"><div class="num">2</div><h3>Wyeksportuj i wyślij</h3><p>Dostajesz plik w tym samym formacie, z zachowanym formatowaniem i formułami, oraz gotową instrukcję dla AI.</p></div>
+    <div class="card"><div class="num">3</div><h3>Przywróć odpowiedź</h3><p>Wrzucasz plik od AI albo wklejasz odpowiedź z czatu. Oryginalne dane wracają na swoje miejsca, a raport pokazuje każdą podmianę.</p></div>
+  </div>
+</div></section>
+
+<section class="modes alt"><div class="wrap">
+  <div class="kicker">Trzy tryby</div>
+  <h2>Ty decydujesz, co zobaczy AI</h2>
+  <p class="sub">Tryb wybierasz dla każdej pozycji albo dla całej kategorii naraz.</p>
+  <div class="grid">
+    <div class="card"><h3>Formułka</h3><p>Dane zamieniają się w czytelne znaczniki. AI wie, że chodzi o osobę, ale nie wie o kogo.</p><code>Jan Nowak → [OSOBA_1]</code><span class="tag ok">odwracalne</span></div>
+    <div class="card"><h3>Fałszywe dane</h3><p>Realistyczne, poprawne formalnie podmiany po polsku. Tekst brzmi naturalnie, a AI nie gubi kontekstu.</p><code>Piotr Zieliński → Jan Nowak</code><span class="tag ok">odwracalne</span></div>
+    <div class="card"><h3>Zaczernienie</h3><p>Dane znikają na dobre. Oryginał nie trafia nawet do sejfu, więc nikt go już nie odtworzy.</p><code>PL61 1090… → █████</code><span class="tag no">nieodwracalne</span></div>
+  </div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <div class="kicker">Demo</div>
+  <h2>Sprawdź na własnym tekście</h2>
+  <p class="sub">To uproszczona wersja w przeglądarce. Nic stąd nie jest nigdzie wysyłane, a tekst znika po zamknięciu karty.</p>
+  <div class="demo">
+    <div class="pane"><label for="inp">Twój tekst</label>
+      <textarea id="inp" spellcheck="false">Zleceniobiorca: PESEL 44051401359, tel. 600 100 200, e-mail jan@example.com.
+Zleceniodawca: NIP 734-281-95-05.
+Wynagrodzenie trafi na konto PL61 1090 1014 0000 0712 1981 2874.
+W razie pytań proszę pisać na jan@example.com.</textarea></div>
+    <div class="pane"><div class="h"><span id="lab">Tak zobaczy to AI</span>
+      <span class="seg" role="group" aria-label="Widok"><button type="button" data-m="t" aria-pressed="true">Formułka</button><button type="button" data-m="z" aria-pressed="false">Zaczernienie</button><button type="button" data-m="r" aria-pressed="false">Przywróć</button></span></div>
+      <div id="out" aria-live="polite"></div>
+      <div class="legend" id="leg"></div></div>
+  </div>
+  <p class="note">Demo rozpoznaje PESEL, NIP, IBAN, telefon i e-mail. PESEL, NIP i IBAN sprawdza sumą kontrolną, więc przypadkowy ciąg cyfr zostaje w spokoju. Pełna aplikacja znajduje też imiona i nazwiska w każdej odmianie, firmy, adresy, REGON, dowody, paszporty, karty płatnicze, adresy IP i daty urodzenia.</p>
+</div></section>
+
+<section class="alt"><div class="wrap two">
+  <div>
+    <div class="kicker">Co wykrywa</div>
+    <h2>Polskie dane, polskie reguły</h2>
+    <p class="sub">Numery są sprawdzane sumami kontrolnymi, a nazwiska rozpoznawane także w odmianie.</p>
+    <div class="chips"><span>PESEL</span><span>NIP</span><span>REGON</span><span>IBAN</span><span>Dowód osobisty</span><span>Paszport</span><span>Telefon</span><span>E-mail</span><span>Adresy</span><span>Karty płatnicze</span><span>Adresy IP</span><span>Linki</span><span>Daty urodzenia</span><span>Osoby</span><span>Firmy</span></div>
+  </div>
+  <div>
+    <div class="kicker">Odporne przywracanie</div>
+    <h2>AI coś przekręci? Nie szkodzi</h2>
+    <ul class="list">
+      <li><b>Odmiana.</b> Gdy AI napisze „Piotra Zielińskiego”, wróci „Jana Nowaka”, a nie mianownik w złym miejscu.</li>
+      <li><b>Zmieniony zapis.</b> <code>[Osoba_1]</code>, <code>OSOBA 1</code> czy <code>[OSOBY_1]</code> są rozpoznawane jak oryginał.</li>
+      <li><b>Literówki w identyfikatorze.</b> Pomyłki typu O/0 i I/1 są wykrywane i poprawiane.</li>
+      <li><b>Raport.</b> Widzisz liczbę podmian i miejsca niepewne. Każdą zmianę poprawisz albo pominiesz ręcznie.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="prywatnosc"><div class="wrap">
+  <div class="kicker">Prywatność</div>
+  <h2>Dokumenty nie opuszczają komputera</h2>
+  <p class="sub">Cały program działa lokalnie. Nie ma konta, telemetrii ani serwera, na który coś mogłoby trafić.</p>
+  <div class="grid">
+    <div class="card"><h3>Zero połączeń sieciowych</h3><p>Silnik nie otwiera żadnych portów i rozmawia z oknem aplikacji tylko wewnątrz komputera. Okno blokuje adresy zewnętrzne.</p></div>
+    <div class="card"><h3>Szyfrowany sejf</h3><p>Mapy oryginał–zamiennik leżą w bazie szyfrowanej AES-256-GCM. Klucz chroni Twoje hasło (Argon2id) albo Menedżer poświadczeń Windows.</p></div>
+    <div class="card"><h3>Kontrola wycieków</h3><p>Przed każdym eksportem Maskator przeszukuje cały plik, także metadane, komentarze i wykresy, czy nie został w nim żaden oryginał.</p></div>
+    <div class="card"><h3>Ukryte zakamarki</h3><p>Czyści autora, ścieżki, EXIF w obrazach i miniaturę dokumentu. Anonimizuje usunięty tekst w śledzonych zmianach i arkusz danych wykresu.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap two">
+  <div>
+    <div class="kicker">Plan rozwoju</div>
+    <h2>Co już jest i co dalej</h2>
+    <p class="sub">Maskator rozwija się etapami. Dwa pierwsze są gotowe.</p>
+  </div>
+  <div class="road">
+    <div class="done"><b>Gotowe</b><span>XLSX, CSV i TXT, trzy tryby, szyfrowany sejf i przywracanie</span></div>
+    <div class="done"><b>Gotowe</b><span>DOCX i PPTX z tabelami, przypisami, komentarzami, notatkami i wykresami</span></div>
+    <div class="next"><b>Etap 3</b><span>PDF z prawdziwą redakcją i rozpoznawanie tekstu ze skanów</span></div>
+    <div class="next"><b>Etap 4</b><span>Lepsze rozpoznawanie nazw i własne profile reguł</span></div>
+    <div class="next"><b>Etap 5</b><span>Podpisany instalator, wersja dla firm i ARM64</span></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:820px">
+  <div class="kicker">Pytania</div>
+  <h2>Częste pytania</h2>
+  <details><summary>Czy Maskator wysyła moje pliki do internetu?</summary><p>Nie. Program nie łączy się z siecią. To Ty decydujesz, gdzie wkleić zanonimizowany plik.</p></details>
+  <details><summary>Z jakimi czatami AI działa?</summary><p>Z każdym. Maskator przygotowuje plik i instrukcję dla modelu, a potem przyjmuje odpowiedź jako plik albo wklejony tekst. Nie korzysta z żadnego API.</p></details>
+  <details><summary>Co się stanie, gdy zapomnę hasła do sejfu?</summary><p>Zanonimizowanych plików nie da się wtedy przywrócić. Hasło nigdzie nie jest wysyłane, więc nikt nie może go odzyskać. Możesz za to zapisać klucz w Menedżerze poświadczeń Windows.</p></details>
+  <details><summary>Czy mogę przywrócić dane na innym komputerze?</summary><p>Tak. Plik <code>.anonkey</code> to zaszyfrowana hasłem kopia mapy, którą przeniesiesz na inny komputer.</p></details>
+  <details><summary>Czy jest wersja na Maca?</summary><p>Na razie tylko Windows 10 i 11 (64-bit).</p></details>
+  <details><summary>Ile kosztuje?</summary><p>Maskator jest darmowy.</p></details>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>Bezpiecznie korzystaj z AI przy dokumentach</h2>
+  <p class="sub" style="margin:0 auto 28px">Zobacz demo albo poznaj inne projekty autora.</p>
+  <div class="cta"><a class="btn main" href="#demo">Wypróbuj demo</a><a class="btn" href="https://techniktomek.github.io/portfolio/">Portfolio autora</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Maskator · Tomasz Dobosz (Technik Tomek)</span><span>Licencja AGPL-3.0</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),inp=$('#inp'),out=$('#out');let mode='t';
+const digits=v=>v.replace(/\D/g,'');
+const okPesel=v=>{const d=[...v].map(Number);return(10-[1,3,7,9,1,3,7,9,1,3].reduce((a,w,i)=>a+w*d[i],0)%10)%10===d[10]};
+const okNip=v=>{const d=[...digits(v)].map(Number);if(d.length!==10)return false;const c=[6,5,7,2,3,4,5,6,7].reduce((a,w,i)=>a+w*d[i],0)%11;return c!==10&&c===d[9]};
+const okIban=v=>{v=v.replace(/\s/g,'').toUpperCase();return BigInt(v.slice(4)+'2521'+v.slice(2,4))%97n===1n};
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const RE=/(\bPL\s?\d{2}(?:\s?\d{4}){6}\b)|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(\b\d{11}\b)|(\b\d{3}-\d{3}-\d{2}-\d{2}\b|\b\d{3}-\d{2}-\d{2}-\d{3}\b|\b\d{10}\b)|((?:\+48\s?)?\b\d{3}[ -]?\d{3}[ -]?\d{3}\b)/gi;
+function render(){
+  const n={},seen={},count={};let h='',last=0;
+  for(const m of inp.value.matchAll(RE)){
+    const t=m[1]?'IBAN':m[2]?'EMAIL':m[3]?'PESEL':m[4]?'NIP':'TELEFON';
+    if(t==='IBAN'&&!okIban(m[0])||t==='PESEL'&&!okPesel(m[0])||t==='NIP'&&!okNip(m[0]))continue;
+    const key=t+m[0].replace(/[\s-]/g,'').toLowerCase();
+    if(!seen[key]){seen[key]=`[${t}_${n[t]=(n[t]||0)+1}]`;count[t]=(count[t]||0)+1}
+    const shown=mode==='t'?esc(seen[key]):mode==='z'?'█'.repeat(Math.min(12,m[0].length)):esc(m[0]);
+    h+=esc(inp.value.slice(last,m.index))+`<mark class="${mode}">${shown}</mark>`;last=m.index+m[0].length;
+  }
+  out.innerHTML=h+esc(inp.value.slice(last));
+  $('#lab').textContent={t:'Tak zobaczy to AI',z:'Zaczernione na stałe',r:'Odpowiedź po przywróceniu'}[mode];
+  const k=Object.keys(count);$('#leg').innerHTML=k.length?k.map(t=>`<span>${t}: ${count[t]}</span>`).join(''):'<span>Nie znaleziono danych</span>';
+}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+inp.addEventListener('input',render);render();
+</script>
+</body>
+</html>
