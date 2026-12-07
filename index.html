@@ -105,6 +105,7 @@ details p{padding:0 22px 20px;color:var(--muted)}
 .dl .card.big{background:linear-gradient(160deg,rgba(91,124,255,.22),var(--card) 60%);border-color:rgba(91,124,255,.45)}
 .dl .meta{font-size:.88rem;color:var(--muted);margin:10px 0 22px}
 .dl ol{padding-left:20px;color:var(--muted);display:grid;gap:8px}
+.dlcount{margin-top:14px;font-size:.95rem;color:var(--muted)}.dlcount b{color:var(--fg);font-size:1.15rem}
 .hash{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;color:var(--muted);overflow-wrap:anywhere;margin-top:18px}
 .links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;font-size:.92rem}.links a{color:#b3c1ff}
 .end{text-align:center;background:radial-gradient(700px 300px at 50% 120%,rgba(91,124,255,.3),transparent 70%)}
@@ -125,8 +126,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="badge"><i></i>Windows 10 i 11 · działa bez internetu</div>
   <h1>Ukryj dane osobowe, <mark>zanim wyślesz dokument do AI</mark></h1>
   <p class="lead">Maskator zamienia PESEL-e, nazwiska, adresy i numery kont na znaczniki. Wklejasz bezpieczny plik do ChatGPT albo Claude, a w odpowiedzi Maskator przywraca prawdziwe dane.</p>
-  <div class="cta"><a class="btn main" href="https://github.com/TechnikTomek/maskator/releases/download/mama-0.2.0/Maskator_0.2.0_x64-setup.exe">Pobierz dla Windows</a><a class="btn" href="#demo">Wypróbuj w przeglądarce</a></div>
-  <p class="small">Wersja 0.2.0 (wersja testowa) · Windows 10 i 11, 64-bit · 74 MB · za darmo</p>
+  <div class="cta"><a class="btn main" href="https://github.com/TechnikTomek/maskator/releases/download/v0.3.0/Maskator_0.3.0_x64-setup.exe">Pobierz dla Windows</a><a class="btn" href="#demo">Wypróbuj w przeglądarce</a></div>
+  <p class="small">Wersja 0.3.0 (wersja testowa) · Windows 10 i 11, 64-bit · 75 MB · za darmo · pobrano <b data-dl>5</b> razy</p>
   <div class="shot"><img src="editor.jpg" width="1280" height="800" alt="Okno Maskatora: umowa z podświetlonymi danymi osobowymi i lista znalezionych danych z zamiennikami, np. Anna Wiśniewska na OSOBA_1"></div>
   <p class="shot-cap">Prawdziwy zrzut aplikacji. Umowa i dane w niej są fikcyjne.</p>
 </div></div>
@@ -136,7 +137,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <h2>Trzy kroki i żadnych danych w chmurze</h2>
   <p class="sub">Maskator stoi między Tobą a czatem z AI. Model widzi treść dokumentu, ale nie widzi, kogo on dotyczy.</p>
   <div class="grid">
-    <div class="card"><div class="num">1</div><h3>Upuść plik</h3><p>DOCX, PPTX, XLSX, PDF, CSV, TXT albo MD. Maskator podświetla dane wrażliwe. Możesz dodać fragment ręcznie albo odznaczyć fałszywe trafienie.</p></div>
+    <div class="card"><div class="num">1</div><h3>Upuść plik</h3><p>DOCX, PPTX, XLSX, PDF (także skany), CSV, TXT albo MD. Maskator podświetla dane wrażliwe. Możesz dodać fragment ręcznie albo odznaczyć fałszywe trafienie.</p></div>
     <div class="card"><div class="num">2</div><h3>Wyeksportuj i wyślij</h3><p>Dostajesz plik w tym samym formacie, z zachowanym formatowaniem i formułami, oraz gotową instrukcję dla AI.</p></div>
     <div class="card"><div class="num">3</div><h3>Przywróć odpowiedź</h3><p>Wrzucasz plik od AI albo wklejasz odpowiedź z czatu. Oryginalne dane wracają na swoje miejsca, a raport pokazuje każdą podmianę.</p></div>
   </div>
@@ -206,13 +207,13 @@ W razie pytań proszę pisać na jan@example.com.</textarea></div>
   <div>
     <div class="kicker">Plan rozwoju</div>
     <h2>Co już jest i co dalej</h2>
-    <p class="sub">Maskator rozwija się etapami. Trzy pierwsze są gotowe.</p>
+    <p class="sub">Maskator rozwija się etapami. Trzy pierwsze są gotowe, a OCR skanów już działa.</p>
   </div>
   <div class="road">
     <div class="done"><b>Gotowe</b><span>XLSX, CSV i TXT, trzy tryby, szyfrowany sejf i przywracanie</span></div>
     <div class="done"><b>Gotowe</b><span>DOCX i PPTX z tabelami, przypisami, komentarzami, notatkami i wykresami</span></div>
     <div class="done"><b>Gotowe</b><span>PDF z prawdziwą redakcją i wykrywanie wielu firm w dokumencie</span></div>
-    <div class="next"><b>Etap 3</b><span>Rozpoznawanie tekstu ze skanów (OCR)</span></div>
+    <div class="done"><b>Gotowe</b><span>Skany PDF: rozpoznawanie tekstu (OCR) i usuwanie danych z obrazu</span></div>
     <div class="next"><b>Etap 4</b><span>Lepsze rozpoznawanie nazw i własne profile reguł</span></div>
     <div class="next"><b>Etap 5</b><span>Podpisany instalator, wersja dla firm i ARM64</span></div>
   </div>
@@ -221,13 +222,14 @@ W razie pytań proszę pisać na jan@example.com.</textarea></div>
 <section id="pobierz"><div class="wrap">
   <div class="kicker">Pobierz</div>
   <h2>Zainstaluj Maskatora</h2>
-  <p class="sub">Darmowy i open source. Wersja 0.2.0 jest testowa, więc zgłaszaj błędy na GitHubie.</p>
+  <p class="sub">Darmowy i open source. Wersja 0.3.0 jest testowa, więc zgłaszaj błędy na GitHubie.</p>
   <div class="dl">
     <div class="card big"><h3>Instalator dla Windows</h3>
-      <p class="meta">Maskator 0.2.0 · Windows 10 i 11 (64-bit) · 74 MB</p>
-      <a class="btn main" href="https://github.com/TechnikTomek/maskator/releases/download/mama-0.2.0/Maskator_0.2.0_x64-setup.exe">Pobierz Maskator_0.2.0_x64-setup.exe</a>
-      <div class="links"><a href="https://github.com/TechnikTomek/maskator/releases/download/mama-0.2.0/Maskator_0.2.0_x64_pl-PL.msi">Instalator MSI (dla firm)</a><a href="https://github.com/TechnikTomek/maskator/releases/tag/mama-0.2.0">Informacje o wydaniu</a><a href="https://github.com/TechnikTomek/maskator">Kod źródłowy</a></div>
-      <p class="hash">SHA-256: 80c0079243ed2a117232061fb2670eed58b0a284ad6a4eb45f153eec1f9b3631</p>
+      <p class="meta">Maskator 0.3.0 · Windows 10 i 11 (64-bit) · 75 MB</p>
+      <a class="btn main" href="https://github.com/TechnikTomek/maskator/releases/download/v0.3.0/Maskator_0.3.0_x64-setup.exe">Pobierz Maskator_0.3.0_x64-setup.exe</a>
+      <div class="links"><a href="https://github.com/TechnikTomek/maskator/releases/download/v0.3.0/Maskator_0.3.0_x64_pl-PL.msi">Instalator MSI (dla firm)</a><a href="https://github.com/TechnikTomek/maskator/releases/tag/v0.3.0">Informacje o wydaniu</a><a href="https://github.com/TechnikTomek/maskator">Kod źródłowy</a></div>
+      <p class="dlcount">Pobrano już <b data-dl>5</b> razy</p>
+      <p class="hash">SHA-256: 0080dc591ddcd650da469dd8bc481901ee82d2c9bf941fb18525d160589f8736</p>
     </div>
     <div class="card"><h3>Jak zainstalować</h3>
       <ol>
@@ -254,7 +256,7 @@ W razie pytań proszę pisać na jan@example.com.</textarea></div>
 <section class="end"><div class="wrap">
   <h2>Bezpiecznie korzystaj z AI przy dokumentach</h2>
   <p class="sub" style="margin:0 auto 28px">Pobierz Maskatora albo najpierw wypróbuj demo.</p>
-  <div class="cta"><a class="btn main" href="https://github.com/TechnikTomek/maskator/releases/download/mama-0.2.0/Maskator_0.2.0_x64-setup.exe">Pobierz dla Windows</a><a class="btn" href="#demo">Wypróbuj demo</a><a class="btn" href="https://techniktomek.github.io/portfolio/">Portfolio autora</a></div>
+  <div class="cta"><a class="btn main" href="https://github.com/TechnikTomek/maskator/releases/download/v0.3.0/Maskator_0.3.0_x64-setup.exe">Pobierz dla Windows</a><a class="btn" href="#demo">Wypróbuj demo</a><a class="btn" href="https://techniktomek.github.io/portfolio/">Portfolio autora</a></div>
 </div></section>
 </main>
 
@@ -284,6 +286,27 @@ function render(){
 }
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
 inp.addEventListener('input',render);render();
+// Licznik pobrań: 5 (pierwsze pobrania autora i jego mamy) + pobrania instalatorów od wersji 0.3.0
+// liczone przez GitHub. Wynik jest zapamiętywany na godzinę, żeby nie przekraczać limitu API.
+(async () => {
+  const BASE = 5, SKIP = new Set(["v0.1.0", "v0.2.0", "mama-0.2.0"]), KEY = "maskator.dl";
+  const show = (n) => document.querySelectorAll("[data-dl]").forEach((el) => (el.textContent = n.toLocaleString("pl-PL")));
+  try {
+    const c = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (c && Date.now() - c.t < 3600e3) return show(c.n);
+  } catch (e) {}
+  try {
+    const r = await fetch("https://api.github.com/repos/TechnikTomek/maskator/releases?per_page=100");
+    if (!r.ok) return;
+    let n = BASE;
+    for (const rel of await r.json()) {
+      if (rel.draft || SKIP.has(rel.tag_name)) continue;
+      for (const a of rel.assets) if (/\.(exe|msi)$/i.test(a.name)) n += a.download_count;
+    }
+    show(n);
+    try { localStorage.setItem(KEY, JSON.stringify({ n, t: Date.now() })); } catch (e) {}
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
